@@ -10,6 +10,8 @@ import "../styles/fonts.css";
 import "./globals.css";
 import "../styles/imessage26.css";
 
+const assetPrefix = process.env.GITHUB_PAGES === "true" ? "/momo.float.phone" : "";
+
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
@@ -31,10 +33,10 @@ export default function RootLayout({
   return (
     <html lang="zh-CN">
       <head>
-        <link rel="manifest" href="/manifest.webmanifest" crossOrigin="use-credentials" />
+        <link rel="manifest" href={`${assetPrefix}/manifest.webmanifest`} crossOrigin="use-credentials" />
         <meta name="theme-color" content="#f8f7f2" />
-        <link rel="apple-touch-icon" href="/icon-192.png" />
-        <link rel="icon" href="/icon-192.png" type="image/png" />
+        <link rel="apple-touch-icon" href={`${assetPrefix}/icon-192.png`} />
+        <link rel="icon" href={`${assetPrefix}/icon-192.png`} type="image/png" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-title" content="float" />
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />

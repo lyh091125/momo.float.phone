@@ -40,10 +40,17 @@ jobs:
           backup_dir="$(mktemp -d)/app-api"
           mkdir -p "$(dirname "$backup_dir")"
           mv app/api "$backup_dir"
+          mv app/manifest.webmanifest /tmp/momo-pages-manifest-route
+          cp public/manifest.json public/manifest.webmanifest
           restore_api() {
             if [ -d "$backup_dir" ]; then
               mv "$backup_dir" app/api
             fi
+            if [ -d /tmp/momo-pages-manifest-route ]; then
+              mkdir -p app/manifest.webmanifest
+              mv /tmp/momo-pages-manifest-route/* app/manifest.webmanifest/
+            fi
+            rm -f public/manifest.webmanifest
           }
           trap restore_api EXIT
           npm run build
