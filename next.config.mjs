@@ -5,6 +5,8 @@ import { fileURLToPath } from "node:url";
 const projectRoot = path.dirname(fileURLToPath(import.meta.url));
 const isWindows = process.platform === "win32";
 const isWslUncPath = projectRoot.startsWith("\\\\wsl$\\");
+const isGitHubPages = process.env.GITHUB_PAGES === "true";
+const basePath = isGitHubPages ? "/momo.float.phone" : "";
 
 function resolveDistDir() {
   // 本地验证构建可用 NEXT_DIST_DIR 指到独立目录,避免覆写正在跑的 dev server 的 .next
@@ -24,6 +26,17 @@ const nextConfig = {
   typedRoutes: true,
   outputFileTracingRoot: projectRoot,
   distDir: resolveDistDir(),
+  ...(isGitHubPages
+    ? {
+        output: "export",
+        basePath,
+        assetPrefix: basePath,
+        trailingSlash: true,
+        images: {
+          unoptimized: true,
+        },
+      }
+    : {}),
   eslint: {
     ignoreDuringBuilds: true,
   },
