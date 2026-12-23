@@ -34,7 +34,19 @@ jobs:
         env:
           GITHUB_PAGES: "true"
           NEXT_PUBLIC_SELF_HOSTED_MODE: "true"
-        run: npm run build
+        shell: bash
+        run: |
+          set -e
+          backup_dir="$(mktemp -d)/app-api"
+          mkdir -p "$(dirname "$backup_dir")"
+          mv app/api "$backup_dir"
+          restore_api() {
+            if [ -d "$backup_dir" ]; then
+              mv "$backup_dir" app/api
+            fi
+          }
+          trap restore_api EXIT
+          npm run build
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
