@@ -40,13 +40,14 @@ jobs:
           backup_dir="$(mktemp -d)/app-routes"
           route_map="$(mktemp)"
           mkdir -p "$backup_dir"
+          mapfile -d '' route_files < <(find app -type f \( -name 'route.ts' -o -name 'route.js' \) -print0)
           while IFS= read -r -d '' route_file; do
             route_dir="${route_file%/*}"
             route_rel="${route_dir#app/}"
             mkdir -p "$backup_dir/$(dirname "$route_rel")"
             mv "$route_dir" "$backup_dir/$route_rel"
             printf '%s\n' "$route_rel" >> "$route_map"
-          done < <(find app -type f \( -name 'route.ts' -o -name 'route.js' \) -print0)
+          done < <(printf '%s\0' "${route_files[@]}")
           cp public/manifest.json public/manifest.webmanifest
           restore_routes() {
             if [ -f "$route_map" ]; then
